@@ -7,12 +7,21 @@ Confluence docs. Read this first when picking up related work on another machine
 
 ## How to use this with Copilot on a new machine
 
-1. Clone/add the following repos as projects (same org, `monster-next`):
-   `jobs-sse-tracking`, `jobs-sset-enrichment`, `jobs-sset-target-kosmos-lambda`,
-   `jobs-sset-target-datalake-lambda`, `kosmos-message-hydration`, `kosmos-raptor`,
-   `kosmos-emr-step-submit-lambda`, `kosmos-ada-api`, `adtech-costfile-export`,
-   `devops-sftp`, `jobs-sset-target-external-api-lambda`, `ppc-billable-event-to-ecomm-lambda`,
-   `ppc-campaign-event-to-s3-lambda`, `ppc-billing-event-to-s3-lambda`.
+1. Clone/add the following repos as projects (all under org `monster-next`):
+   - https://github.com/monster-next/jobs-sse-tracking
+   - https://github.com/monster-next/jobs-sset-enrichment
+   - https://github.com/monster-next/jobs-sset-target-kosmos-lambda
+   - https://github.com/monster-next/jobs-sset-target-datalake-lambda
+   - https://github.com/monster-next/kosmos-message-hydration
+   - https://github.com/monster-next/kosmos-raptor
+   - https://github.com/monster-next/kosmos-emr-step-submit-lambda
+   - https://github.com/monster-next/kosmos-ada-api
+   - https://github.com/monster-next/adtech-costfile-export
+   - https://github.com/monster-next/devops-sftp
+   - https://github.com/monster-next/jobs-sset-target-external-api-lambda
+   - https://github.com/monster-next/ppc-billable-event-to-ecomm-lambda
+   - https://github.com/monster-next/ppc-campaign-event-to-s3-lambda
+   - https://github.com/monster-next/ppc-billing-event-to-s3-lambda
 2. The legacy `.NET` suite (PlutusService, PlutusWorkerService, PlutoApiService,
    CampaignService, HermesApiService/ecomm-hermes-api-service, ClickExportService) lives in
    Perforce, not GitHub — get a local P4 workspace checkout if you need to read/trace that code.
