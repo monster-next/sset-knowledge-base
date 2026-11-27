@@ -61,6 +61,25 @@ Also note: the "Raptor" grouping in the ground-truth diagram bundles `kosmos-mes
 | `kosmos-message-hydration` | Java/Spring + KCL | Stage2 enrichment+persistence for Kosmos | Kinesis (Kosmos stream) consumer | Elasticsearch lookups, persisted/hydrated events |
 | `kosmos-raptor` | Java/Spark (EMR) | Offline batch analytics, not real-time | Scheduled EMR/Spark jobs | CTR aggregates, bid optimization, ELK log parsing |
 
+### Supporting and adjacent repositories
+
+The core runtime path above is surrounded by deployment, data-lake, billing,
+and validation repositories. See `repository-inventory.md` for the complete
+map. Important additions are:
+
+- `gloo-api-jobs-sse-tracking-v1` — deployment wrapper for the SSET API.
+- `jobs-sse-enrichment` — separate repository with the same stated enrichment
+  purpose as `jobs-sset-enrichment`; production ownership/lineage is not yet
+  confirmed.
+- `ds-sset_datalake-ams-dev-emr` — SSET data-lake/EMR infrastructure.
+- `kosmos-raptor-scheduler` — Raptor completion to ADA/provider/Plutus message
+  bridge.
+- `ecomm-billable-events-connector` and `ecomm-billable-usage-consumer` —
+  downstream Ecomm billing bridge and usage processing.
+- `adtech-event-augmentation` — adjacent Adtech event augmentation path.
+- `adtech-event-processing` — GAIA integration/API automation, not confirmed
+  as a production event processor.
+
 ## Key files (jump-to for review)
 - `jobs-sse-tracking/.../controller/JobsSseTrackingController.java` — entry endpoint, payload validation, known event types list, bot marking.
 - `jobs-sse-tracking/.../service/KinesisPublisherService.java` — raw stream PutRecord logic, retry/error handling.

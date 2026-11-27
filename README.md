@@ -22,6 +22,14 @@ Confluence docs. Read this first when picking up related work on another machine
    - https://github.com/monster-next/ppc-billable-event-to-ecomm-lambda
    - https://github.com/monster-next/ppc-campaign-event-to-s3-lambda
    - https://github.com/monster-next/ppc-billing-event-to-s3-lambda
+   - https://github.com/monster-next/jobs-sse-enrichment
+   - https://github.com/monster-next/gloo-api-jobs-sse-tracking-v1
+   - https://github.com/monster-next/ds-sset_datalake-ams-dev-emr
+   - https://github.com/monster-next/kosmos-raptor-scheduler
+   - https://github.com/monster-next/ecomm-billable-events-connector
+   - https://github.com/monster-next/ecomm-billable-usage-consumer
+   - https://github.com/monster-next/adtech-event-augmentation
+   - https://github.com/monster-next/adtech-event-processing
 2. The legacy `.NET` suite (PlutusService, PlutusWorkerService, PlutoApiService,
    CampaignService, HermesApiService/ecomm-hermes-api-service, ClickExportService) lives in
    Perforce, not GitHub — get a local P4 workspace checkout if you need to read/trace that code.
@@ -36,6 +44,7 @@ Confluence docs. Read this first when picking up related work on another machine
 - `jobads-dotnet-services-architecture.md` — legacy .NET suite (Hermes/Plutus/CampaignService) architecture, confirms SSET pipeline is a separate Java/Node stack.
 - `sset-partner-webhook-design.md` — design doc for the planned partner-webhook SSET target.
 - `external-dependencies.md` / `external-dependencies.xlsx` — per-repo external dependency inventory (AWS resources, vendor integrations, inter-repo links), CONFIRMED/INFERRED tagged with file citations. Most comprehensive single reference.
+- `repository-inventory.md` — current GitHub/Perforce repository map, local paths, service roles, and unresolved ownership/relationship gaps.
 - `jobads-architecture.drawio`, `sset-partner-webhook-architecture.drawio`, `sset-high-level-diagram-updated.drawio` — draw.io diagrams (open at app.diagrams.net or VS Code draw.io extension).
 
 ## Related Jira
