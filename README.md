@@ -47,6 +47,15 @@ Confluence docs. Read this first when picking up related work on another machine
 - `repository-inventory.md` — current GitHub/Perforce repository map, local paths, service roles, and unresolved ownership/relationship gaps.
 - `jobads-architecture.drawio`, `sset-partner-webhook-architecture.drawio`, `sset-high-level-diagram-updated.drawio` — draw.io diagrams (open at app.diagrams.net or VS Code draw.io extension).
 
+## Project planning with BMAD-METHOD
+
+This repo has [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) installed for
+structured, agentic generation of PRDs, architecture docs, and epics/stories (GitHub Copilot
+skills under `.agents/skills/`, custom agents under `.github/agents/`). See
+[`docs/bmad-setup.md`](docs/bmad-setup.md) for what's installed, how it's configured, and how to
+kick off a planning session (`bmad-help`, `bmad-prd`, `bmad-architecture`,
+`bmad-create-epics-and-stories`, ...).
+
 ## Related Jira
 
 - Epic **PLAT-126572** — SSET operational alerting (10 child tasks: PLAT-126575–126584).
