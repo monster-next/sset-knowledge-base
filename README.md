@@ -45,6 +45,7 @@ Confluence docs. Read this first when picking up related work on another machine
 - `sset-partner-webhook-design.md` — design doc for the planned partner-webhook SSET target.
 - `external-dependencies.md` / `external-dependencies.xlsx` — per-repo external dependency inventory (AWS resources, vendor integrations, inter-repo links), CONFIRMED/INFERRED tagged with file citations. Most comprehensive single reference.
 - `repository-inventory.md` — current GitHub/Perforce repository map, local paths, service roles, and unresolved ownership/relationship gaps.
+- `dedup-and-idempotency-patterns.md` — cross-cutting reference for duplicate-event/duplicate-click handling across the SSET pipeline and the legacy .NET billing suite (ApplyStart dedup, replay-safety guard, billable-click reconciliation, open questions).
 - `jobads-architecture.drawio`, `sset-partner-webhook-architecture.drawio`, `sset-high-level-diagram-updated.drawio` — draw.io diagrams (open at app.diagrams.net or VS Code draw.io extension).
 
 ## Project planning with BMAD-METHOD
