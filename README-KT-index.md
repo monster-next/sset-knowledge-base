@@ -38,7 +38,10 @@ Start here. Each deep-dive is code-verified. File:line references are approximat
 7. **Apply lifecycle:** apply-session TTL is 0 in every environment, so items never expire. Apply-complete never marks the session completed itself.
 8. **Dead or unreachable code:** No code sets the Plutus replay flags today, so replay is not triggered, but its branches (including `BillableClickService`) are live code. Raptor's optional ADA check calls a nonexistent ADA endpoint.
 9. **Monitoring:** there are no CloudWatch alarms in the IaC read. Campaign-lambda DLQs are effectively unused because it swallows errors.
-10. **No end-to-end traceability:** events cannot be followed across components today. The proposed fix is in `sset-logging-standard-and-trace-contract.md`.## Still unverified (not in any repo)
+10. **No end-to-end traceability:** events cannot be followed across components today. The proposed fix is in `sset-logging-standard-and-trace-contract.md`. Open assumptions are answered in `sset-trace-assumptions-validation.md`.
+
+## Still unverified (not in any repo)
+
 - EventBridge bus rules and patterns.
 - Firehose and EMR provisioning.
 - Raptor property files and EMR step configs. They live in S3.
@@ -75,4 +78,4 @@ GitHub repositories (branch, HEAD commit). Line references were read from the wo
 | cicd-global-jenkins-config | PLAT-125509 | 34d21dda35 |
 | cicd-global-jenkins-library | master | 9714a8314f |
 
-Perforce (.NET): Perforce has no commit SHA; the baseline is a changelist number. **TBD: changelist to be filled in (not retrievable offline).**
+Perforce (.NET): Perforce has no commit SHA and no baseline is recorded. Treat `file:line` references into the .NET code as approximate and rely on the file paths.

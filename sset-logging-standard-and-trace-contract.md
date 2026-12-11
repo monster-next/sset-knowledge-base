@@ -7,13 +7,11 @@ This contract defines how components log, how an event is identified across comp
 
 Key words MUST, SHOULD and MAY are used as in RFC 2119.
 
-**Assumptions still being verified (PLAT-128397).** This contract relies on the following, which are still being verified and have not yet been confirmed against the running system (tracked in PLAT-128397):
+**Assumptions and their verification status (PLAT-128397).** Details and evidence are in `sset-trace-assumptions-validation.md`.
 
-1. `meta` exists on the current Kinesis event body, so `meta.traceId` can be added without a schema change.
-2. The record endpoint (`/record`) keeps the `x-b3-traceid` header through the gateway.
-3. Raptor passes unknown columns (such as `runId`) through to its output.
-
-If any of these does not hold, the affected rules (4.2, 4.5, section 5) will be revised before the contract is marked final.
+1. `meta` exists on the current Kinesis event body, so `meta.traceId` can be added without a schema change. **Confirmed in code.** `meta` is not carried past the Kosmos lambda, so the id is re-emitted as a flat field there (4.5).
+2. The record endpoint (`/record`) keeps the `x-b3-traceid` header through the gateway. **Confirmed in dev with a live event.** A real event reaching the Kosmos lambda carries `x-b3-traceid` in `meta.headers`, so the gateway path forwards it. The gateway repo also does not strip headers. The service also accepts `traceparent` and generates an id when neither is present.
+3. Raptor passes unknown columns (such as `runId`) through to its output. **Not true as-is.** The JSON read path uses a fixed schema, the aggregation SQL lists columns explicitly, and the Elasticsearch mapping is fixed, so Raptor must change all three (section 5).
 
 ## 1. Principles
 

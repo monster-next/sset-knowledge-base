@@ -22,7 +22,6 @@ Confluence docs. Read this first when picking up related work on another machine
    - https://github.com/monster-next/ppc-billable-event-to-ecomm-lambda
    - https://github.com/monster-next/ppc-campaign-event-to-s3-lambda
    - https://github.com/monster-next/ppc-billing-event-to-s3-lambda
-   - https://github.com/monster-next/jobs-sse-enrichment
    - https://github.com/monster-next/gloo-api-jobs-sse-tracking-v1
    - https://github.com/monster-next/ds-sset_datalake-ams-dev-emr
    - https://github.com/monster-next/kosmos-raptor-scheduler
