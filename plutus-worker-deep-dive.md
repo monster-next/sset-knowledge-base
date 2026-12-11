@@ -46,7 +46,7 @@ Read through `AppConfigHelper.TryGetAppConfig(key)` with in-code default; `int.P
 
 | Key | Default | Effect |
 |---|---|---|
-| PlutusReplayEnabled | true | only dead replay code |
+| PlutusReplayEnabled | true | read only by the unreferenced replay path |
 | ContractBudgetValidationEnabled | false | loads contracts; also gates snitch realization of contracts |
 | ProviderDailyCapValidationEnabled | false | loads provider daily caps |
 | CampaignDailyCapValidationEnabled | false | loads campaign daily caps |
@@ -149,7 +149,7 @@ Semantics: advisory lease, **no conditional write** (two workers can both claim)
 
 `PW\Services\PlutusService.Async.cs:57-100`: `GetJobProcessor`: CostType `JOB_DCPC` (case-insens.) ⇒ DCP (wins over pricing type); Duration ⇒ Duration; PayPerClick ⇒ PPC; JPW ⇒ JPW; else null. Then `_plutusCache.Enable()` → (replay ⇒ clear+disable cache) → `processor.Process(interval)` → `Enable()` → `GC.Collect` if configured.
 
-**Replay is dead in this flow:** `PlutusClickInterval.Replay` is get-only and set only by a ctor PlutusJob doesn't use; `BillableClickReplay` never set; replay SQS names only used by dead code. `ShouldSkipReplay` is never effective.
+**Replay: the SQS trigger is unreferenced, but the replay logic is live code.** `PlutusJob` builds the interval with an object initializer, so `PlutusClickInterval.Replay` (get-only, set only by a constructor `PlutusJob` does not use) and `BillableClickReplay` (settable, never assigned) are both false in the current flow. `PlutusSQSService.TryGetReplayTime` (the only reader of `BillableClicksReplayEnabled`) and the replay SQS names have no callers. The replay branches in `PlutusService`, `BaseJobProcessor`, `PPCJobProcessor` and `BillableClickService` (`Replay = interval.Replay || interval.BillableClickReplay`) are compiled and reachable if either flag is ever set, so they are not removable dead code. `ShouldSkipReplay` is never effective today. Note that stored non-billable/billable flips in `BillableClickService` happen on every run, not only on replay (see the flow below).
 
 ### Common per-processor skeleton (DCP/Duration/JPW; PPC adds steps)
 1. `eventContextService.LoadContext` → `ClickService.FetchClicksByIntervalAsync`.
@@ -311,7 +311,7 @@ Blacklist: `BlackListedIPAddressService` expands CIDRs via `IPNetwork2.ListIPAdd
 3. Visibility extender precedence bug and waits full timeout – `PlutusJob.cs:~210`.
 4. Non-atomic claim, no lease renewal, tracker deleted on failure – `TrackingRepository.cs`.
 5. Unknown pricing type deletes message silently – `PlutusService.Async.cs:57-100`.
-6. Replay unreachable – `PlutusClickInterval.Replay` get-only.
+6. Replay is not triggered today (nothing sets `Replay` or `BillableClickReplay`; `TryGetReplayTime` has no callers), but the replay branches, including those in `BillableClickService`, remain live code and could change stored billable status if a trigger is reintroduced.
 7. Dead duplicate/legacy code (sync PlutusService, Repository\ copy of config etc.).
 8. `PlutusClickType.Billabe` typo.
 9. PPC drops clicks lacking exchange rate – `PPCJobProcessor ~:200`; DCP/Duration drop clicks lacking campaign; JPW keeps them.

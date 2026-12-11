@@ -7,6 +7,14 @@ This contract defines how components log, how an event is identified across comp
 
 Key words MUST, SHOULD and MAY are used as in RFC 2119.
 
+**Assumptions still being verified (PLAT-128397).** This contract relies on the following, which are still being verified and have not yet been confirmed against the running system (tracked in PLAT-128397):
+
+1. `meta` exists on the current Kinesis event body, so `meta.traceId` can be added without a schema change.
+2. The record endpoint (`/record`) keeps the `x-b3-traceid` header through the gateway.
+3. Raptor passes unknown columns (such as `runId`) through to its output.
+
+If any of these does not hold, the affected rules (4.2, 4.5, section 5) will be revised before the contract is marked final.
+
 ## 1. Principles
 
 1. Every log line written while handling an event MUST be attributable to that event (`event_id`) and its trace (`trace_id`). Batch work MUST be attributable to a run (`run_id`).
@@ -64,14 +72,22 @@ Format: `<area>.<action>`. A per-event component logs one `received` line and on
 | Kosmos target lambda | `target.kosmos.received`, `target.kosmos.sent`, `target.kosmos.failed` |
 | Datalake target lambda | `target.datalake.received`, `target.datalake.published`, `target.datalake.failed` |
 | Kosmos hydration | `hydration.received`, `hydration.indexed`, `hydration.failed` |
-| Raptor, scheduler, EMR step submit | `raptor.run.started`, `raptor.run.finished` |
+| Run scheduler | `scheduler.run.started`, `scheduler.run.finished`, `scheduler.run.failed` |
+| EMR step submit | `emr.step.submitted`, `emr.step.failed` |
+| Raptor | `raptor.run.started`, `raptor.run.finished`, `raptor.run.failed` |
 | ADA API | `ada.call.received`, `ada.call.completed`, `ada.call.failed` |
-| Plutus | `plutus.run.started`, `plutus.decision`, `plutus.run.finished` |
-| PPC lambdas | `ppc.billable.sent`, `ppc.billing.written`, `ppc.campaign.written` |
+| Plutus | `plutus.run.started`, `plutus.decision`, `plutus.billable.changed`, `plutus.run.finished` |
+| PPC billable lambda | `ppc.billable.received`, `ppc.billable.sent`, `ppc.billable.failed` |
+| PPC billing lambda | `ppc.billing.received`, `ppc.billing.written`, `ppc.billing.failed` |
+| PPC campaign lambda | `ppc.campaign.received`, `ppc.campaign.written`, `ppc.campaign.failed` |
 | Ecomm connector | `ecomm.connector.received`, `ecomm.connector.forwarded` |
 | Dead-letter handling (any component) | `dlq.received`, `dlq.redriven` |
 
-Batch components (Raptor, scheduler, EMR submit) log run-level lines with counts. `plutus.decision` is logged once per event decided, with `event_id` and `run_id`. New stages require a new contract version.
+Batch components (scheduler, EMR step submit, Raptor) log run-level lines with counts. `plutus.decision` is logged once per event decided, with `event_id` and `run_id`.
+
+`plutus.billable.changed` is logged once for every stored click whose billable status is flipped (non-billable to billable or the reverse), whether in a normal run or a replay run, with `event_id`, `run_id`, and the previous and new status in `message`. A flip changes what is billed, so each one MUST be traceable.
+
+New stages require a new contract version.
 
 ### 3.2 `outcome`
 
@@ -89,12 +105,12 @@ Batch components (Raptor, scheduler, EMR submit) log run-level lines with counts
 3. A generated id is a UUID v4 without dashes (32 lower-case hex characters).
 4. The API returns the id in response header `x-trace-id`, and that header is allowed in CORS.
 5. The id travels **in the event body** as `meta.traceId`, because Kinesis, EventBridge and SNS do not preserve HTTP headers.
-6. **Never regenerate downstream.** Each component reads `meta.traceId`, binds it to its log context for the duration of the event, and copies it to every event it emits. A missing id is logged once as WARN and never fails the event.
+6. **Never regenerate downstream.** Each component reads `meta.traceId`, binds it to its log context for the duration of the event, and copies it to every event it emits. A fallback id is generated only when the event or message carries none (see 4.8); that case is logged as WARN, tagged `trace_source=generated`, and never fails the event. An id that was read from the event is never replaced.
 7. **Related events:** an `apply_complete` event MUST reuse the `trace_id` stored with its `apply_start` so both share one trace. The id of the request that triggered the completion MAY be logged as `request_trace_id` when it differs.
 8. **Asynchronous work gets its own id per cycle:**
    - Stream/queue consumers use the `meta.traceId` of each record. A batch is not a trace: lines about the batch as a whole carry a per-batch `trace_id` generated for that batch and list the `event_id`s they cover.
    - Scheduled jobs and lambdas with no event generate a new `trace_id` per invocation and also set a `run_id` where applicable.
-   - Queue/topic messages use the id they carry; if none, generate one per message.
+   - Queue/topic messages use the id they carry. Only if the message has none is a fallback id generated per message, under the conditions in 4.6 (WARN, `trace_source=generated`).
 9. When work moves to another thread, executor or callback, the log context MUST be explicitly re-bound and restored afterwards.
 
 ## 5. run_id rules (batch hops)
@@ -109,7 +125,13 @@ Batch hand-offs (such as Raptor to Plutus, grouped by day and provider) are iden
 - The run scheduler generates the `run_id` at run start and passes it to every downstream step.
 - SNS/SQS messages carry it as message attribute `runId` (String). Existing attributes are unchanged.
 - Consumers log `run_id` on every line of the run and write it to any record they store.
-- Stored billing records (`billableclicks` items) gain optional attributes `event_id`, `trace_id`, `run_id`. Existing keys and attributes are unchanged.
+- **Linking Raptor output to Plutus.** Plutus does not read per Raptor run: it reads events from ADA by time window (`efbevents/{provider}/{from}/{to}`). A `runId` message attribute alone therefore does not tie an event to a run. To make the link:
+  - Raptor writes `runId` on every BIDOPT/EFB Elasticsearch document it produces.
+  - ADA returns `runId` for each event in its responses.
+  - Plutus takes `run_id` from the event for its per-event lines (`plutus.decision`, `plutus.billable.changed`) and uses its own `run_id` for run-level lines, logging the Raptor `run_id` where it differs.
+  
+  The Raptor, ADA and Plutus changes MUST be delivered together.
+- Stored billing records (`billableclicks` items) already have `eventid`; it is reused as the event key and no `event_id` attribute is added. They gain only the optional attributes `traceid` and `runid`, in the existing lowercase attribute style. Existing keys and attributes are unchanged.
 
 ## 6. Logging rules
 
@@ -128,7 +150,7 @@ All additive and optional:
 | Field | Type | Description |
 |---|---|---|
 | `meta.traceId` | string | Trace id (section 4). Components that rebuild `meta` MUST preserve it |
-| `runId` | string | Only on batch-originated messages/records (section 5) |
+| `runId` | string | Only on batch-originated messages/records (section 5), including BIDOPT/EFB Elasticsearch documents and ADA responses |
 
 Schemas that serialize events MUST include these fields as optional, so existing producers and consumers continue to work unchanged.
 

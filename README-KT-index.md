@@ -1,6 +1,6 @@
 # SSET → Kosmos → Plutus → Billing: Master KT Index
 
-Start here. Each deep-dive is code-verified. File:line references are approximate (about ±3 lines).
+Start here. Each deep-dive is code-verified. File:line references are approximate (about ±3 lines) and were taken against the source baseline at the end of this file.
 
 | Area | Doc |
 |---|---|
@@ -36,10 +36,9 @@ Start here. Each deep-dive is code-verified. File:line references are approximat
    - DCP has no cap validators.
    - Config flags gate data loading, not validator registration. With defaults, clicks become non-billable `ContractRealized`.
 7. **Apply lifecycle:** apply-session TTL is 0 in every environment, so items never expire. Apply-complete never marks the session completed itself.
-8. **Dead or unreachable code:** Plutus replay is unreachable. Raptor's optional ADA check calls a nonexistent ADA endpoint.
+8. **Dead or unreachable code:** No code sets the Plutus replay flags today, so replay is not triggered, but its branches (including `BillableClickService`) are live code. Raptor's optional ADA check calls a nonexistent ADA endpoint.
 9. **Monitoring:** there are no CloudWatch alarms in the IaC read. Campaign-lambda DLQs are effectively unused because it swallows errors.
-
-## Still unverified (not in any repo)
+10. **No end-to-end traceability:** events cannot be followed across components today. The proposed fix is in `sset-logging-standard-and-trace-contract.md`.## Still unverified (not in any repo)
 - EventBridge bus rules and patterns.
 - Firehose and EMR provisioning.
 - Raptor property files and EMR step configs. They live in S3.
@@ -47,3 +46,33 @@ Start here. Each deep-dive is code-verified. File:line references are approximat
 - The S3Sync→SFTP leg.
 - The Ecomm connector, the GCP publisher and Zaura.
 - The DCP, Duration and JPW log services and Pluto repositories. They are only partly read.
+
+## Source baseline for file:line references
+GitHub repositories (branch, HEAD commit). Line references were read from the working tree of each repository at this commit; where noted, the working tree had uncommitted changes.
+
+| Repository | Branch | Commit |
+|---|---|---|
+| jobs-sse-tracking | master | a28220902c (working tree has local changes) |
+| jobs-cset-tracking-apply-complete | master | e158b2d5b9 |
+| jobs-sset-enrichment | master | 843eb013fc |
+| jobs-sset-target-datalake-lambda | master | f33639bf5c |
+| jobs-sset-target-kosmos-lambda | PLAT-126194 | 21d6407cd5 |
+| kosmos-message-hydration | master | c691d34608 |
+| kosmos-raptor | master | 36a0220b89 |
+| kosmos-raptor-scheduler | master | aca7085c33 |
+| kosmos-emr-step-submit-lambda | master | f34ffa72a7 |
+| kosmos-ada-api | PLAT-126005 | cab363cb50 |
+| kosmos-corvids-api | master | bf20cdfcc4 |
+| kosmos-corvids-jobs-consumer | master | f4d9999fba |
+| ppc-billable-event-to-ecomm-lambda | master | 86d1407033 |
+| ppc-billing-event-to-s3-lambda | PLAT-126158 | 3d1de097c4 (working tree has local changes) |
+| ppc-campaign-event-to-s3-lambda | master | 679aa9cbb6 |
+| adtech-costfile-export | master | b899d6d56d |
+| ecomm-hermes-api-service | master | d3c14ff3c9 |
+| candidate-search | master | 60af7b784f |
+| devops-sftp | master | 50e1223f8d |
+| cicd-global-helm-charts | PLAT-125509 | 96e0ed4c80 |
+| cicd-global-jenkins-config | PLAT-125509 | 34d21dda35 |
+| cicd-global-jenkins-library | master | 9714a8314f |
+
+Perforce (.NET): Perforce has no commit SHA; the baseline is a changelist number. **TBD: changelist to be filled in (not retrievable offline).**
