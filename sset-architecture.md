@@ -68,9 +68,6 @@ and validation repositories. See `repository-inventory.md` for the complete
 map. Important additions are:
 
 - `gloo-api-jobs-sse-tracking-v1` — deployment wrapper for the SSET API.
-- `jobs-sse-enrichment` — separate repository with the same stated enrichment
-  purpose as `jobs-sset-enrichment`; production ownership/lineage is not yet
-  confirmed.
 - `ds-sset_datalake-ams-dev-emr` — SSET data-lake/EMR infrastructure.
 - `kosmos-raptor-scheduler` — Raptor completion to ADA/provider/Plutus message
   bridge.

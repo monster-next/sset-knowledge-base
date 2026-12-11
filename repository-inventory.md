@@ -18,7 +18,6 @@ deployment, test, and historical/support repositories.
 | `gloo-api-jobs-sse-tracking-v1` | Gloo/Spinnaker deployment wrapper for the SSET tracking API; contains deployment values/manifests, not the application implementation | Confirmed from repository layout |
 | `jobs-sse-tracking` | Client-facing SSET ingress API; writes raw events to Kinesis | Confirmed |
 | `jobs-sset-enrichment` | Current Java/Spring enrichment and EventBridge routing service | Confirmed |
-| `jobs-sse-enrichment` | Separate repository with the same stated enrichment purpose; relationship to `jobs-sset-enrichment` and production ownership still needs confirmation | Repository purpose confirmed; relationship unknown |
 | `jobs-sset-target-kosmos-lambda` | EventBridge target that publishes Kosmos-bound events to raw-user-events Kinesis | Confirmed |
 | `jobs-sset-target-datalake-lambda` | EventBridge target that publishes enriched SSET events to the data-lake SNS topic | Confirmed |
 | `jobs-sset-target-external-api-lambda` | Intended external-client target; repository currently has no application or infrastructure source beyond its initial commit | Confirmed empty scaffold |
@@ -72,11 +71,9 @@ DynamoDB → PPC/Ecomm billing consumers.
 
 ## Open investigation items
 
-1. Determine whether `jobs-sse-enrichment` is the predecessor, alternate
-   branch, or production deployment source for `jobs-sset-enrichment`.
-2. Verify the exact production trigger and handoff for
+1. Verify the exact production trigger and handoff for
    `kosmos-emr-step-submit-lambda`.
-3. Identify the owner/consumer of `ppc-campaign-event-to-s3-lambda` output.
-4. Confirm whether `adtech-event-augmentation` is part of the SSET production
+2. Identify the owner/consumer of `ppc-campaign-event-to-s3-lambda` output.
+3. Confirm whether `adtech-event-augmentation` is part of the SSET production
    path or a parallel Adtech event pipeline.
-5. Obtain the Perforce depot/workspace mappings for the legacy services.
+4. Obtain the Perforce depot/workspace mappings for the legacy services.
