@@ -29,6 +29,7 @@ Use the repo's existing test framework, naming, structure and mocking style.
 - Follow the existing patterns, naming, layering, error handling and logging style of the surrounding code.
 - Do **not** optimize, refactor, rename, reformat or "clean up" existing code that the task doesn't require. Keep the diff minimal and surgical.
 - Do not add dependencies unless the plan approved them.
+- **Explain the changes with comments.** Add brief code comments on every changed or added block whose purpose, business rule, edge case or cross-system reason isn't obvious (the "why", e.g. billing/cap rule, contract default, ticket key), matching the existing comment style. Do not comment trivial code or restate what it does. In the PR, add a description that walks through each changed file and why, and leave review comments on non-obvious lines.
 - Never commit secrets.
 
 ## 5. Verify it works
