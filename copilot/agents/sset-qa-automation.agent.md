@@ -21,7 +21,8 @@ Produce a test matrix before writing tests: scenario, input, expected output, la
 ## Implementation
 - Use the repo's existing test framework, structure, naming and fixtures; follow existing patterns.
 - Tests must be deterministic (no real clocks, network or shared state unless an explicit integration/e2e test) and assert meaningful outcomes.
-- Add tests to existing test files where appropriate.
+- Add to existing test files where appropriate.
+- **Explain the tests with comments.** Give each test a clear descriptive name and a short comment stating the scenario, the rule or defect it covers (ticket key if any), and why the expected value is correct (e.g. cap boundary, UTC midnight, null vs missing). Comment non-obvious fixtures and setup, matching the existing style; do not restate trivial assertions. In the report/PR, summarize what each added test covers and why.
 
 ## Execution and reporting
 - Run the tests and report real results: pass/fail counts, failures with cause, and coverage gaps.
