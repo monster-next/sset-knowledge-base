@@ -1,0 +1,11 @@
+# Skills
+
+Reusable Copilot skills for the SSET team. Each skill lives in `skills/<name>/SKILL.md`.
+
+| Skill | Purpose |
+|---|---|
+| [sset-pr-review](sset-pr-review/SKILL.md) | Review a PR against its ticket and for impact on the SSET pipeline |
+
+## Using a skill
+- Copy the skill folder into `~/.copilot/skills/` (personal) or a repo's `.github/skills/` (shared), then invoke it by name, e.g. "use sset-pr-review on monster-next/kosmos-message-hydration#138".
+- Or point Copilot at the file directly: "follow skills/sset-pr-review/SKILL.md for PR <url>".
