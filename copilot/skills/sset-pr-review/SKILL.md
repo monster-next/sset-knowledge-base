@@ -89,6 +89,11 @@ Ground every finding in code (file:line). Do not speculate; mark anything unveri
 <anything not confirmed in code>
 ```
 
+## Self-learning (every ticket)
+- **Before starting:** read `copilot/lessons-learned.md` in `sset-knowledge-base` and apply relevant entries, especially "Review findings that recur".
+- **After finishing:** note what was learned (recurring defect types, new checklist items, false alarms, doc/code mismatches). Propose verified, reusable lessons as additions or corrections to `lessons-learned.md` and to this skill's checklist, as a small docs-only PR in `sset-knowledge-base` for the user to approve. Never self-edit installed instructions silently.
+- Follow the entry rules in `lessons-learned.md`; no secrets or PII.
+
 ## Rules
 - Review only; do not modify the component repo or merge. Submit an approval or comments on GitHub only when the user explicitly asks.
 - Put any follow-up documentation in `sset-knowledge-base`.

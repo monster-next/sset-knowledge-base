@@ -40,3 +40,8 @@ Re-read the full diff as a different, skeptical developer who didn't write it. C
 
 ## 7. PR
 Only after steps 3-6 pass: open the PR on a feature branch (never commit to main), referencing the ticket, with: summary, impact analysis, test evidence, self-review notes, rollout/risk, and the Agent assessment block. Docs go to `sset-knowledge-base`, not the component repo. Never merge unless the user asks.
+
+## 8. Self-learning (every ticket)
+- **Before step 1:** read `copilot/lessons-learned.md` in `sset-knowledge-base` and apply relevant entries (patterns, cross-system gotchas, recurring review findings, test tips).
+- **After the PR:** write down what was learned (existing patterns discovered, missed dependencies, issues the self-review caught, commands that worked, plan items the user corrected). Propose verified, reusable lessons as additions or corrections to `lessons-learned.md` and to this agent's own instructions, as a small docs-only PR in `sset-knowledge-base` for the user to approve. Never self-edit installed instructions silently.
+- Follow the entry rules in `lessons-learned.md`; no secrets or PII.

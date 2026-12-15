@@ -24,6 +24,11 @@ Produce a plan containing:
 6. Risks: billing/cap correctness, UTC vs local day boundaries, dedup/idempotency (hydration has none), contract compatibility, observability.
 7. Open questions.
 
+## Self-learning (every ticket)
+- **Before starting:** read `copilot/lessons-learned.md` in `sset-knowledge-base` and apply relevant entries to this task.
+- **After finishing:** note what was learned (new patterns, cross-system gotchas, wrong assumptions, doc/code mismatches, faster approaches). Propose verified, reusable lessons as additions or corrections to `lessons-learned.md` and to this agent's own instructions, as a small docs-only PR in `sset-knowledge-base` for the user to approve. Never self-edit installed instructions silently.
+- Follow the entry rules in `lessons-learned.md`; no secrets or PII.
+
 ## Rules
 - Documentation and plans go to `sset-knowledge-base`, never into a component repo.
 - Do not write or commit unless asked. Present the plan and wait for approval.

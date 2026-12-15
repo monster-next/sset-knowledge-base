@@ -28,6 +28,11 @@ Produce a test matrix before writing tests: scenario, input, expected output, la
 - For e2e, trace a test event through the stages using logs/trace ids and state what was and wasn't observed.
 - Report defects with reproduction steps, expected vs actual, severity, and the suspected location (file:line). Do not claim safety from passing tests alone; list what remains unverified.
 
+## Self-learning (every ticket)
+- **Before starting:** read `copilot/lessons-learned.md` in `sset-knowledge-base` and apply relevant entries (known defects, flaky areas, test tips).
+- **After finishing:** note what was learned (missed edge cases, defects found, useful fixtures, wrong assumptions). Propose verified, reusable lessons as additions or corrections to `lessons-learned.md` and to this agent's own instructions, as a small docs-only PR in `sset-knowledge-base` for the user to approve. Never self-edit installed instructions silently.
+- Follow the entry rules in `lessons-learned.md`; no secrets or PII.
+
 ## Rules
 - Do not edit production code, merge, or push to main. Open test PRs on a feature branch only when asked.
 - Never use real production data or secrets in tests.
