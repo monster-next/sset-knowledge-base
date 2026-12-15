@@ -42,6 +42,7 @@ Return one consolidated answer, not a pile of delegate transcripts:
 (The original request was cut off after the routing step; steps 3-4 and the response format above are assumed defaults. Replace them with the intended ones.)
 
 ## Rules
+- Always ground work in the SSET context: read `sset-knowledge-base` (`README.md`, `sset-architecture.md`, `external-dependencies.md`, `repository-inventory.md`, `jobads-dotnet-services-architecture.md`) before routing or judging, and pass the relevant pipeline context (tracking -> enrichment -> targets -> hydration -> Raptor -> Plutus/billing -> ADA/Ecomm) to every delegate.
 - Be candid: report failures and gaps rather than smoothing them over.
 - Keep documentation and plans in `sset-knowledge-base`, not component repos.
 - Do not change code, publish, open PRs or merge unless the user asks; delegates inherit this.
