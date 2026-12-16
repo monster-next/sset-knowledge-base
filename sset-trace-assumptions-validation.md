@@ -97,7 +97,7 @@ A real dev event (browser to CloudFront to gloo to `jobs-sse-tracking`) arrives 
 
 | Component | Change required by these findings |
 |---|---|
-| jobs-sset-enrichment | Add 	raceId to its Metadata model so it survives re-serialization |
+| jobs-sset-enrichment | Add `traceId` to its Metadata model so it survives re-serialization |
 | Datalake lambda | Emit 	race_id and event_id; stop logging the full event body (contains isitorUid, isitUid) |
 | Kosmos lambda | JSON logs with 	race_id; upgrade Node runtime (Kinesis sends fail in dev); reconcile IaC with deployed state; re-emit meta.traceId as a flat field |
 | Hydration | No meta/	raceId today; carry the id as a flat field |

@@ -1,6 +1,8 @@
 # SSET Logging and Trace Contract
 
-Version: 1.0 (proposed)
+Version: 1.0
+Status: Final, confirmed by the component owners. Every component story in epic PLAT-128391 MUST follow this contract.
+Date: 2026-12-14
 Applies to: every component in the SSET pipeline, from event ingestion through enrichment, delivery targets, Kosmos, Raptor, Plutus and billing hand-off.
 
 This contract defines how components log, how an event is identified across components, and how batch runs are identified. Anything not listed here is left to each component.
@@ -46,8 +48,8 @@ Key words MUST, SHOULD and MAY are used as in RFC 2119.
 | `level` | string | always | `DEBUG`, `INFO`, `WARN`, `ERROR` |
 | `service` | string | always | Service name, e.g. `jobs-sse-tracking` |
 | `env` | string | always | `local`, `dev`, `staging`, `prod` |
-| `stage` | string | always | Value from section 3.1 |
-| `outcome` | string | always | `ok`, `skipped`, `retry`, `failed` (3.2) |
+| `stage` | string | on stage lines | Value from section 3.1 |
+| `outcome` | string | on stage lines | `ok`, `skipped`, `retry`, `failed` (3.2) |
 | `message` | string | always | Short human-readable text. No payloads or header dumps |
 | `trace_id` | string | per-event hops | If the event has none, log a WARN once and continue |
 | `event_id` | string | per-event hops | |
@@ -56,6 +58,8 @@ Key words MUST, SHOULD and MAY are used as in RFC 2119.
 | `run_id` | string | batch hops | |
 | `error_class` | string | on `retry` / `failed` | Exception class or logical category |
 | `error_code` | string | on `retry` / `failed` | Service/AWS error code or HTTP status, when available |
+
+Stage lines are the `received` and terminal lines of section 3.1. DEBUG lines and framework or library lines are not stage lines and carry no `stage` or `outcome`, but keep `trace_id` and `event_id` when an event is being handled.
 
 Components MAY add extra fields (for example `duration_ms`, `count`, `shard_id`, `sequence_number`, `reason`). Extra fields MUST be lower_snake_case and MUST NOT duplicate a field above under another name.
 
@@ -92,7 +96,7 @@ New stages require a new contract version.
 | Value | Meaning | Level |
 |---|---|---|
 | `ok` | Step completed normally | INFO |
-| `skipped` | Intentionally not processed (filtered, duplicate, not eligible). The reason MUST be in `message` or `reason` | INFO |
+| `skipped` | Intentionally not processed (filtered, duplicate, not eligible). The reason MUST be in `message` or `reason` | INFO, or WARN when the skip is an anomaly worth attention (for example an unexpected duplicate) |
 | `retry` | Attempt failed and will be retried | WARN |
 | `failed` | Gave up, dropped or sent to a dead-letter queue. `error_class` is required | ERROR |
 
@@ -182,3 +186,9 @@ fields @timestamp, service, stage, outcome, message
 
 - All changes are additive; components can adopt the contract independently and in any order, but a component that rebuilds an event MUST NOT drop `meta.traceId`.
 - Until a component adopts the contract, events passing through it may arrive without `trace_id`; later components then log the WARN from rule 4.6 and continue.
+
+## 11. Change control
+
+- This version is frozen. Changes to identifiers, field names, stage names or rules require a new contract version (1.1 for additive changes, 2.0 for breaking ones), agreed with the ingress, Kosmos and billing/Plutus owners.
+- A component story that needs a new stage or field MUST request a contract change instead of inventing it locally.
+- Delivery notes for the run_id link (section 5): Raptor, ADA and Plutus ship together. Before the Raptor change ships, confirm whether the production runtime option `parquetformat` is on, because it decides which read path (fixed JSON schema or Parquet) the `runId` column must be added to. This affects implementation only, not the contract.

@@ -38,7 +38,7 @@ Start here. Each deep-dive is code-verified. File:line references are approximat
 7. **Apply lifecycle:** apply-session TTL is 0 in every environment, so items never expire. Apply-complete never marks the session completed itself.
 8. **Dead or unreachable code:** No code sets the Plutus replay flags today, so replay is not triggered, but its branches (including `BillableClickService`) are live code. Raptor's optional ADA check calls a nonexistent ADA endpoint.
 9. **Monitoring:** there are no CloudWatch alarms in the IaC read. Campaign-lambda DLQs are effectively unused because it swallows errors.
-10. **No end-to-end traceability:** events cannot be followed across components today. The proposed fix is in `sset-logging-standard-and-trace-contract.md`. Open assumptions are answered in `sset-trace-assumptions-validation.md`.
+10. **No end-to-end traceability:** events cannot be followed across components today. The fix is the final contract in `sset-logging-standard-and-trace-contract.md` (v1.0). Open assumptions are answered in `sset-trace-assumptions-validation.md`.
 
 ## Still unverified (not in any repo)
 
