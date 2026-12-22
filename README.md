@@ -46,6 +46,7 @@ Confluence docs. Read this first when picking up related work on another machine
 - `external-dependencies.md` / `external-dependencies.xlsx` — per-repo external dependency inventory (AWS resources, vendor integrations, inter-repo links), CONFIRMED/INFERRED tagged with file citations. Most comprehensive single reference.
 - `repository-inventory.md` — current GitHub/Perforce repository map, local paths, service roles, and unresolved ownership/relationship gaps.
 - `dedup-and-idempotency-patterns.md` — cross-cutting reference for duplicate-event/duplicate-click handling across the SSET pipeline and the legacy .NET billing suite (ApplyStart dedup, replay-safety guard, billable-click reconciliation, open questions).
+- `sset-event-lifecycle-pipeline-design.md` / `sset-event-lifecycle-implementation.md` — design and technical implementation plan for the per-event lifecycle pipeline (epic PLAT-129655), with architecture diagram (`sset-event-lifecycle-extended-architecture.drawio`) and review deck.
 - `jobads-architecture.drawio`, `sset-partner-webhook-architecture.drawio`, `sset-high-level-diagram-updated.drawio` — draw.io diagrams (open at app.diagrams.net or VS Code draw.io extension).
 
 ## Project planning with BMAD-METHOD
